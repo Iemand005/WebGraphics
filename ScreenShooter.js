@@ -23,6 +23,7 @@ class ScreenShooter extends CanvasMaker {
 			`z-index:-2147483647;pointer-events:none`;
 
 		document.body.appendChild(mount);
+		mount.classList.add("screenshooter-capture");
 
 		const mountCtx = mount.getContext("2d");
 		const parent = element.parentNode;
@@ -91,4 +92,9 @@ class ScreenShooter extends CanvasMaker {
 			mount.remove();
 		}
 	}
-}
+
+	ScreenShooter.CAPTURE_CLASS = "screenshooter-capture";
+	ScreenShooter.isInCapture = function (element) {
+		if (!element || typeof element.closest !== "function") return false;
+		return !!element.closest("." + ScreenShooter.CAPTURE_CLASS);
+	};}
