@@ -15,6 +15,7 @@ declare function Graphics3D(element?: CanvasLike, context?: CanvasContext): Grap
 interface GraphicsAPI {
 	ready: boolean;
 	canvasReady: boolean;
+	screenshotReady: boolean;
 	Graphics: Function | null;
 	GraphicsBase: Function | null;
 	Graphics2D: Function | null;
@@ -23,6 +24,7 @@ interface GraphicsAPI {
 	ScreenShooter: Function | null;
 	whenReady(cb: (api: GraphicsAPI) => void): void;
 	whenCanvasReady(cb: (api: GraphicsAPI) => void): void;
+	whenScreenshotReady(cb: (api: GraphicsAPI) => void): void;
 }
 
 
