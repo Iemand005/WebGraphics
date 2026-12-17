@@ -11,6 +11,22 @@ declare function GraphicsBase(element?: CanvasLike, context?: CanvasContext): Gr
 declare function Graphics2D(element?: CanvasLike, context?: CanvasContext): Graphics2D;
 declare function Graphics3D(element?: CanvasLike, context?: CanvasContext): Graphics3D;
 
+/** Shared, deferred-loaded graphics API published on `os.graphics`. */
+interface GraphicsAPI {
+	ready: boolean;
+	canvasReady: boolean;
+	screenshotReady: boolean;
+	Graphics: Function | null;
+	GraphicsBase: Function | null;
+	Graphics2D: Function | null;
+	Graphics3D: Function | null;
+	CanvasMaker: Function | null;
+	ScreenShooter: Function | null;
+	whenReady(cb: (api: GraphicsAPI) => void): void;
+	whenCanvasReady(cb: (api: GraphicsAPI) => void): void;
+	whenScreenshotReady(cb: (api: GraphicsAPI) => void): void;
+}
+
 
 
 interface HTMLCanvasElement {
