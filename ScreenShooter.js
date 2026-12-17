@@ -7,6 +7,9 @@ class ScreenShooter extends CanvasMaker {
 // Attach to global window object so DesktopManager.getScreenShooter() can find it
 window.ScreenShooter = ScreenShooter;
 
+	// Attach to global window object so DesktopManager.getScreenShooter() can find it
+	window.ScreenShooter = ScreenShooter;
+
 	async screenshotElement(element, { debug = false } = {}) {
 		if (typeof CanvasRenderingContext2D.prototype.drawElementImage !== "function")
 			throw new Error("html-in-canvas unavailable");
