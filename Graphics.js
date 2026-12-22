@@ -49,12 +49,12 @@ Object.defineProperty(GraphicsBase.prototype, "height", {
  */
 GraphicsBase.prototype.resize = function(width, height) {
 	if (typeof width === "undefined" || typeof height === "undefined") {
-		const rect = this.canvas.getBoundingClientRect();
+		var rect = this.canvas.getBoundingClientRect();
 		width = rect.width;
 		height = rect.height;
 	}
 
-	const dpr = window.devicePixelRatio || 1;
+	var dpr = window.devicePixelRatio || 1;
 	this.width = width * dpr;
 	this.height = height * dpr;
 	return dpr;
