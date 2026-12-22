@@ -1,4 +1,10 @@
-interface GraphicsBase {}
+interface GraphicsBase {
+	canvas: HTMLCanvasElement;
+	ctx: any;
+	width: number;
+	height: number;
+	resize(width?: number, height?: number): number;
+}
 
 interface Graphics2D extends GraphicsBase {}
 interface Graphics3D extends GraphicsBase {}
@@ -7,9 +13,9 @@ type CanvasLike = string | HTMLCanvasElement | OffscreenCanvas;
 
 type CanvasContext = "2d" | "webgl" | "webgl2";
 
-declare function GraphicsBase(element?: CanvasLike, context?: CanvasContext): GraphicsBase;
-declare function Graphics2D(element?: CanvasLike, context?: CanvasContext): Graphics2D;
-declare function Graphics3D(element?: CanvasLike, context?: CanvasContext): Graphics3D;
+declare const GraphicsBase: new (element?: CanvasLike, context?: CanvasContext) => GraphicsBase;
+declare const Graphics2D: new (element?: CanvasLike, context?: CanvasContext) => Graphics2D;
+declare const Graphics3D: new (element?: CanvasLike, context?: CanvasContext) => Graphics3D;
 
 /** Shared, deferred-loaded graphics API published on `os.graphics`. */
 interface GraphicsAPI {
