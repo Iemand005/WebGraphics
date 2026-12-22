@@ -1,5 +1,5 @@
 /**
- * @constructor
+ * @class
  * @class
  * @param {CanvasLike} [element]
  * @param {CanvasContext} [context]
@@ -65,12 +65,12 @@ GraphicsBase.prototype.resize = function(width, height) {
  * @param {string} [filename]
  */
 GraphicsBase.prototype.downloadImage = function(data, filename) {
-	var a = document.createElement('a');
+	var a = document.createElement("a");
 	a.href = data;
-	a.download = filename || 'untitled.jpeg';
+	a.download = filename || "untitled.jpeg";
 	document.body.appendChild(a);
 	a.click();
-}
+};
 
 
 /**
@@ -78,7 +78,7 @@ GraphicsBase.prototype.downloadImage = function(data, filename) {
  * @param {number} [quality]  0 to 1, used by jpeg and webp only
  */
 GraphicsBase.prototype.getDataUrl = function(type, quality) {
-	return this.canvas.toDataURL("image/" + (type || "png") , quality || 1);
+	return this.canvas.toDataURL("image/" + (type || "png"), quality || 1);
 };
 
 /**
@@ -86,4 +86,4 @@ GraphicsBase.prototype.getDataUrl = function(type, quality) {
  */
 GraphicsBase.prototype.downloadCanvas = function(filename) {
 	this.downloadImage(this.getDataUrl(), filename);
-}
+};
