@@ -6,7 +6,6 @@
 		"allowJs": true,
 		"strict": true,
 		"noImplicitThis": true,
-		"baseUrl": "./",
 		"paths": {
 			"@/*": ["src/*"]
 		}
